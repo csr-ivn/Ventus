@@ -1,0 +1,555 @@
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+--bg:#F8F7F4;--card:#FFFFFF;--card2:#F1EFE8;--border:rgba(0,0,0,0.08);
+--tp:#1A1A18;--ts:#6B6B67;--th:#A8A8A4;
+--badge:#F1EFE8;--badge-t:#5F5E5A;
+--acc:#1D9E75;--acc-bg:#E1F5EE;--acc-t:#0F6E56;
+--warn-bg:#FAEEDA;--warn-t:#854F0B;
+--tog:#E8E6E0;--knob:#FFFFFF;
+}
+.dark{
+--bg:#111110;--card:#1C1C1A;--card2:#242422;--border:rgba(255,255,255,0.08);
+--tp:#F0EEE8;--ts:#8A8A84;--th:#444441;
+--badge:#2A2A27;--badge-t:#B4B2A9;
+--acc:#1D9E75;--acc-bg:#04342C;--acc-t:#9FE1CB;
+--warn-bg:#412402;--warn-t:#FAC775;
+--tog:#1D9E75;--knob:#111110;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tp);transition:background .25s,color .25s;}
+.wrap{padding:20px 16px 40px;}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.pre{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--th);text-transform:uppercase;margin-bottom:2px;}
+.title{font-size:19px;font-weight:500;color:var(--tp);}
+.tog-btn{width:52px;height:28px;border-radius:14px;background:var(--tog);border:.5px solid var(--border);cursor:pointer;position:relative;display:flex;align-items:center;transition:background .2s,border-color .2s;}
+.knob{position:absolute;left:4px;width:20px;height:20px;border-radius:50%;background:var(--knob);display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s;}
+.dark .knob{transform:translateX(24px);}
+.knob i{font-size:12px;color:#BA7517;transition:color .2s;}
+.dark .knob i{color:#9FE1CB;}
+.meta{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
+.chip{display:flex;align-items:center;gap:5px;background:var(--badge);border-radius:20px;padding:5px 10px;font-size:11px;color:var(--badge-t);font-family:'DM Mono',monospace;transition:background .25s,color .25s;}
+.chip i{font-size:13px;color:var(--acc);}
+.tabs{display:flex;gap:6px;margin-bottom:20px;}
+.tab{flex:1;padding:8px 4px;font-size:12px;font-family:'DM Mono',monospace;border:.5px solid var(--border);border-radius:10px;background:transparent;color:var(--ts);cursor:pointer;text-align:center;transition:all .15s;font-weight:500;}
+.tab.on{background:var(--acc-bg);color:var(--acc-t);border-color:var(--acc);}
+.section-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--th);text-transform:uppercase;margin-bottom:10px;padding-left:2px;}
+.phase-card{background:var(--card2);border-radius:14px;padding:12px 14px;margin-bottom:16px;border:.5px solid var(--border);transition:background .25s;}
+.phase-title{font-size:14px;font-weight:500;color:var(--tp);margin-bottom:4px;}
+.phase-desc{font-size:12px;color:var(--ts);line-height:1.6;}
+.cards{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+.card{background:var(--card);border:.5px solid var(--border);border-radius:16px;overflow:hidden;transition:background .25s,border-color .25s;}
+.ctop{display:flex;align-items:flex-start;gap:12px;padding:13px 13px 0;}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--acc-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .25s;}
+.ico i{font-size:20px;color:var(--acc);}
+.chead{flex:1;min-width:0;}
+.cnum{font-family:'DM Mono',monospace;font-size:10px;color:var(--th);letter-spacing:.1em;margin-bottom:2px;}
+.cname{font-size:14px;font-weight:500;color:var(--tp);line-height:1.3;}
+.cbadge{display:inline-flex;align-items:center;gap:4px;background:var(--acc-bg);border-radius:20px;padding:3px 9px;font-size:11px;font-family:'DM Mono',monospace;color:var(--acc-t);margin-top:4px;transition:background .25s,color .25s;}
+.cbodywrap{padding:10px 13px 13px;}
+.cdesc{font-size:13px;color:var(--ts);line-height:1.6;margin-bottom:8px;}
+.ctip{display:flex;align-items:flex-start;gap:6px;background:var(--badge);border-radius:10px;padding:8px 10px;margin-bottom:6px;transition:background .25s;}
+.ctip i{font-size:14px;color:var(--th);flex-shrink:0;margin-top:1px;}
+.ctip span{font-size:12px;color:var(--ts);line-height:1.5;}
+.cwarn{display:flex;align-items:flex-start;gap:6px;background:var(--warn-bg);border-radius:10px;padding:8px 10px;transition:background .25s;}
+.cwarn i{font-size:14px;color:var(--warn-t);flex-shrink:0;margin-top:1px;}
+.cwarn span{font-size:12px;color:var(--warn-t);line-height:1.5;}
+.equip-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.etag{display:flex;align-items:center;gap:4px;font-size:11px;background:var(--badge);color:var(--badge-t);border-radius:20px;padding:3px 9px;transition:background .25s,color .25s;}
+.etag i{font-size:12px;}
+.rest-tag{font-family:'DM Mono',monospace;}
+</style>
+
+<div id="root">
+<div class="wrap">
+  <h2 class="sr-only">Rutina SmartFit full body — 3 meses de progresión</h2>
+
+  <div class="topbar">
+    <div>
+      <div class="pre">SmartFit · Full body</div>
+      <div class="title">Rutina semanal</div>
+    </div>
+    <div class="tog-btn" onclick="toggleDark()" role="switch" aria-label="Toggle modo oscuro">
+      <div class="knob"><i class="ti ti-sun" id="tog-icon" aria-hidden="true"></i></div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div class="chip"><i class="ti ti-clock" aria-hidden="true"></i>55 min</div>
+    <div class="chip"><i class="ti ti-calendar-week" aria-hidden="true"></i>1×/semana</div>
+    <div class="chip"><i class="ti ti-yoga" aria-hidden="true"></i>complemento yoga</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" onclick="showM(0,this)">Mes 1</button>
+    <button class="tab" onclick="showM(1,this)">Mes 2</button>
+    <button class="tab" onclick="showM(2,this)">Mes 3</button>
+  </div>
+
+  <div id="m0">
+    <div class="phase-card">
+      <div class="phase-title">Base y reaprendizaje motor — semanas 1–4</div>
+      <div class="phase-desc">Cargas ligeras-moderadas. El foco es restablecer patrones de movimiento. Prioriza técnica sobre peso en cada ejercicio.</div>
+    </div>
+
+    <div class="section-label">Calentamiento · 8 min</div>
+    <div class="cards">
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-run" aria-hidden="true"></i></div>
+          <div class="chead">
+            <div class="cnum">C1</div>
+            <div class="cname">Caminata activa en cinta</div>
+            <div class="cbadge"><i class="ti ti-clock" aria-hidden="true"></i>2 min · 6–7 km/h</div>
+          </div>
+        </div>
+        <div class="cbodywrap">
+          <p class="cdesc">Eleva la frecuencia cardíaca de forma progresiva. Postura erguida, brazos en movimiento. No uses las barras laterales.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Incrementa la velocidad gradualmente — no arranques a 7 km/h de golpe.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrows-up-down" aria-hidden="true"></i></div>
+          <div class="chead">
+            <div class="cnum">C2</div>
+            <div class="cname">Cat-cow</div>
+            <div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>10 rep</div>
+          </div>
+        </div>
+        <div class="cbodywrap">
+          <p class="cdesc">En cuadrupedia. Alterna arquear la espalda (cow) y redondearla (cat). Moviliza toda la columna y activa los profundos lumbares.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Inhala en cow, exhala en cat. Lento y sincronizado.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-rotate-clockwise" aria-hidden="true"></i></div>
+          <div class="chead">
+            <div class="cnum">C3</div>
+            <div class="cname">Hip circles</div>
+            <div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>8 rep por lado</div>
+          </div>
+        </div>
+        <div class="cbodywrap">
+          <p class="cdesc">De pie, manos en cadera. Círculos amplios con la pelvis. Lubrica la cadera y activa rotadores para sentadilla y RDL.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Rodillas ligeramente dobladas para mayor rango de movimiento.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-wind" aria-hidden="true"></i></div>
+          <div class="chead">
+            <div class="cnum">C4</div>
+            <div class="cname">Arm swings + rotación de hombros</div>
+            <div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>10 rep</div>
+          </div>
+        </div>
+        <div class="cbodywrap">
+          <p class="cdesc">Brazos extendidos, oscila cruzándolos al frente y abriéndolos atrás. Luego rota hombros 5 veces hacia adelante y 5 atrás. Activa el manguito rotador.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Movimiento libre, no forzado. Relaja los trapecios.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-angle-down" aria-hidden="true"></i></div>
+          <div class="chead">
+            <div class="cnum">C5</div>
+            <div class="cname">Bodyweight squat lento</div>
+            <div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>10 rep · 3 seg abajo</div>
+          </div>
+        </div>
+        <div class="cbodywrap">
+          <p class="cdesc">Sin peso. Baja 3 seg, pausa 1 seg abajo, sube 2 seg. Activa el patrón motor y calienta rodillas y tobillos antes de la carga.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Si los talones se levantan, abre más las puntas o eleva los talones ligeramente.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Bloque principal · 35–40 min</div>
+    <div class="cards">
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-barbell" aria-hidden="true"></i></div>
+          <div class="chead">
+            <div class="cnum">01</div>
+            <div class="cname">Goblet squat</div>
+            <div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 12</div>
+          </div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row">
+            <span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Mancuerna</span>
+            <span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>60–75 seg</span>
+            <span class="etag"><i class="ti ti-map-pin" aria-hidden="true"></i>Rack de mancuernas</span>
+          </div>
+          <p class="cdesc">Sostén la mancuerna vertical a la altura del pecho. Pies a ancho de hombros, puntas abiertas. Baja controlado con el pecho erguido — la mancuerna actúa como contrapeso.</p>
+          <div class="cwarn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Si las rodillas colapsan hacia adentro, reduce el peso. Molestia lumbar = revisa que no estés cargando el peso hacia adelante.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrow-down" aria-hidden="true"></i></div>
+          <div class="chead">
+            <div class="cnum">02</div>
+            <div class="cname">Romanian deadlift (RDL)</div>
+            <div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 10</div>
+          </div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row">
+            <span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Mancuernas</span>
+            <span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>75–90 seg</span>
+            <span class="etag"><i class="ti ti-map-pin" aria-hidden="true"></i>Área de peso libre</span>
+          </div>
+          <p class="cdesc">Bisagra de cadera — no es una sentadilla. Empuja caderas atrás, espalda plana, rodillas ligeramente flexionadas. Baja hasta sentir tensión en isquios. Regresa apretando glúteos.</p>
+          <div class="cwarn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Sensible para ciática. Si sientes hormigueo en la pierna, reduce el rango o el peso.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-armchair" aria-hidden="true"></i></div>
+          <div class="chead">
+            <div class="cnum">03</div>
+            <div class="cname">Chest press en máquina</div>
+            <div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 12</div>
+          </div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row">
+            <span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Máquina de pecho</span>
+            <span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>60 seg</span>
+            <span class="etag"><i class="ti ti-map-pin" aria-hidden="true"></i>Technogym / Life Fitness</span>
+          </div>
+          <p class="cdesc">Asiento ajustado para que las manijas queden al nivel del pecho medio. Espalda y cabeza pegadas al respaldo. Empuja sin bloquear los codos. La máquina guía el patrón de empuje.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>No arquees la espalda baja para mover más peso. Pies firmes en el suelo.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrow-back-up" aria-hidden="true"></i></div>
+          <div class="chead">
+            <div class="cnum">04</div>
+            <div class="cname">Remo en máquina (seated row)</div>
+            <div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 12</div>
+          </div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row">
+            <span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Máquina de remo</span>
+            <span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>60 seg</span>
+            <span class="etag"><i class="ti ti-map-pin" aria-hidden="true"></i>Seated row / cable</span>
+          </div>
+          <p class="cdesc">Pecho contra el apoyo, agarre neutral (palmas enfrentadas). Jala hacia el ombligo apretando omóplatos. El movimiento empieza en la espalda, termina en brazos. Controla la vuelta.</p>
+          <div class="cwarn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Si te inclinas atrás en cada rep, la carga es excesiva.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrow-up" aria-hidden="true"></i></div>
+          <div class="chead">
+            <div class="cnum">05</div>
+            <div class="cname">Press de hombro con mancuernas</div>
+            <div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 10</div>
+          </div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row">
+            <span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Mancuernas</span>
+            <span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>60 seg</span>
+            <span class="etag"><i class="ti ti-map-pin" aria-hidden="true"></i>Banco ajustable 90°</span>
+          </div>
+          <p class="cdesc">Banco a 90°. Mancuernas a la altura de las orejas, codos a 90°. Presiona hacia arriba sin bloquear los codos. El core activado evita que la lumbar se arquee.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>No uses cargas que te obliguen a hundir la cabeza hacia adelante para completar la rep.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Core + cierre · 8–10 min</div>
+    <div class="cards">
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-minus" aria-hidden="true"></i></div>
+          <div class="chead">
+            <div class="cnum">06</div>
+            <div class="cname">Plancha frontal</div>
+            <div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 30 seg · 45 seg descanso</div>
+          </div>
+        </div>
+        <div class="cbodywrap">
+          <p class="cdesc">Codos bajo los hombros, cuerpo en línea recta de cabeza a talones. Activa el abdomen como si fueras a recibir un golpe. No dejes caer ni eleves la cadera.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Respira normalmente. Si sientes tensión lumbar, reduce a 20 seg.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrows-diagonal-2" aria-hidden="true"></i></div>
+          <div class="chead">
+            <div class="cnum">07</div>
+            <div class="cname">Bird-dog</div>
+            <div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 8 por lado · 45 seg</div>
+          </div>
+        </div>
+        <div class="cbodywrap">
+          <p class="cdesc">Cuadrupedia, espalda neutral. Extiende brazo derecho y pierna izquierda simultáneamente. Mantén 2 seg, regresa controlado. Es un ejercicio de anti-rotación: el core trabaja manteniéndote estable.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Muy seguro para ciática. Si hay molestia, reduce el rango de la pierna.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m1" style="display:none">
+    <div class="phase-card">
+      <div class="phase-title">Carga progresiva — semanas 5–8</div>
+      <div class="phase-desc">Se introduce barra en el RDL, chest press pasa a mancuernas en banco, y se agrega hip thrust. Series suben a 4 en ejercicios base. El estímulo por sesión debe ser suficientemente intenso dado que solo entrenas 1 vez/semana.</div>
+    </div>
+
+    <div class="section-label">Calentamiento · 8 min</div>
+    <div class="cards">
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-run" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">C1</div><div class="cname">Trote suave en cinta</div><div class="cbadge"><i class="ti ti-clock" aria-hidden="true"></i>3 min · trote ligero</div></div>
+        </div>
+        <div class="cbodywrap"><p class="cdesc">2 min caminata a 6 km/h + 1 min trote a 8–9 km/h. Mayor activación cardiovascular que el Mes 1.</p></div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrows-maximize" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">C2</div><div class="cname">World's greatest stretch</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>5 rep por lado</div></div>
+        </div>
+        <div class="cbodywrap"><p class="cdesc">Estocada hacia adelante, mano del mismo lado en el suelo, rota el torso llevando el otro brazo al techo. Moviliza cadera, columna torácica y hombros en un solo movimiento.</p><div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Lento y controlado — no es un estiramiento rápido.</span></div></div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-yoga" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">C3</div><div class="cname">Glute bridge con pausa</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>10 rep · pausa 2 seg</div></div>
+        </div>
+        <div class="cbodywrap"><p class="cdesc">Boca arriba, rodillas dobladas. Eleva las caderas apretando glúteos, mantén 2 seg, baja. Activa los glúteos antes del hip thrust y el RDL con barra.</p></div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-wind" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">C4</div><div class="cname">Band pull-apart (o rotación con banda)</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>12 rep</div></div>
+        </div>
+        <div class="cbodywrap"><p class="cdesc">Banda elástica a la altura del pecho. Estira la banda separando los brazos lateralmente. Activa el deltoides posterior y romboides — prepara para el jalón y el press.</p><div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Si no hay banda disponible, reemplaza con rotaciones de hombros en polea baja.</span></div></div>
+      </div>
+    </div>
+
+    <div class="section-label">Bloque principal · 38–42 min</div>
+    <div class="cards">
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-barbell" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">01</div><div class="cname">Goblet squat</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>4 × 12</div></div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row"><span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Mancuerna +2–4 kg vs Mes 1</span><span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>75 seg</span></div>
+          <p class="cdesc">Mismo patrón del Mes 1. Sube el peso 2–4 kg. Si el mes pasado usaste 12 kg, intenta con 14–16 kg. La serie extra incrementa el volumen total.</p>
+          <div class="cwarn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>La ciática puede reaccionar a cargas más altas. Si el hormigueo aparece, baja el peso.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrow-down" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">02</div><div class="cname">Romanian deadlift con barra</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>4 × 10</div></div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row"><span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Barra olímpica + discos</span><span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>90 seg</span><span class="etag"><i class="ti ti-map-pin" aria-hidden="true"></i>Plataforma / rack</span></div>
+          <p class="cdesc">Misma mecánica de bisagra. La barra permanece pegada al cuerpo (roza los muslos al bajar). Agarre prono, más ancho que cadera.</p>
+          <div class="cwarn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Empieza con barra vacía (20 kg) para verificar que el patrón es limpio antes de agregar discos.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-armchair" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">03</div><div class="cname">Chest press con mancuernas en banco plano</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>4 × 12</div></div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row"><span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Mancuernas + banco plano</span><span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>75 seg</span></div>
+          <p class="cdesc">Banco plano, codos a 45–75° del torso (no a 90°). Más demanda de estabilización que la máquina — recluta más musculatura de soporte.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Para llegar al banco con mancuernas pesadas: siéntate al borde, apoya en muslos y usa el impulso de rodillas al recostarte.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrow-bar-to-down" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">04</div><div class="cname">Jalón al pecho (lat pulldown)</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>4 × 12</div></div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row"><span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Polea alta + barra ancha</span><span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>75 seg</span><span class="etag"><i class="ti ti-map-pin" aria-hidden="true"></i>Lat pulldown machine</span></div>
+          <p class="cdesc">Agarre ancho, palmas hacia afuera. Inclínate ligeramente atrás (15°). Jala hacia el pecho superior apretando los codos hacia el piso. Nunca jalón detrás del cuello.</p>
+          <div class="cwarn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>No uses impulso del torso. La carga correcta es la que permite completar las reps con espalda casi estática.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrow-up" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">05</div><div class="cname">Hip thrust con barra</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 12</div></div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row"><span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Barra + almohadilla + banco</span><span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>75 seg</span></div>
+          <p class="cdesc">Escápula apoyada en el borde del banco. Barra sobre cadera con almohadilla. Empuja las caderas al techo contrayendo glúteos. Cuerpo en línea recta arriba. Baja controlado.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Sin carga axial en columna — seguro para ciática. Si trabajan más los isquios que los glúteos, acerca los pies.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Core + cierre · 8–10 min</div>
+    <div class="cards">
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrows-diagonal-2" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">06</div><div class="cname">Dead bug</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 6 por lado · 45 seg</div></div>
+        </div>
+        <div class="cbodywrap">
+          <p class="cdesc">Boca arriba, brazos al techo, rodillas a 90°. Baja brazo derecho y pierna izquierda simultáneamente sin despegar la lumbar del suelo. Exhala durante el descenso. Alterna lados.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>El reto es no separar la zona lumbar del suelo. Si lo hace, reduce el rango.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m2" style="display:none">
+    <div class="phase-card">
+      <div class="phase-title">Estabilidad unilateral — semanas 9–12</div>
+      <div class="phase-desc">Ejercicios unilaterales que demandan más estabilización del core. Directa conexión con el yoga de equilibrio. El face pull protege el hombro a largo plazo.</div>
+    </div>
+
+    <div class="section-label">Calentamiento · 8 min</div>
+    <div class="cards">
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-run" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">C1</div><div class="cname">Trote suave en cinta</div><div class="cbadge"><i class="ti ti-clock" aria-hidden="true"></i>3 min</div></div>
+        </div>
+        <div class="cbodywrap"><p class="cdesc">3 min de trote continuo a ritmo cómodo. Ya deberías sentirte más cómodo que en el Mes 1.</p></div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-minus" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">C2</div><div class="cname">Dead bug lento (activación)</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>6 rep por lado</div></div>
+        </div>
+        <div class="cbodywrap"><p class="cdesc">Versión de calentamiento del dead bug — sin peso, énfasis en activar el core profundo antes del trabajo unilateral pesado de la sesión.</p></div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-rotate-clockwise" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">C3</div><div class="cname">Hip 90/90 stretch</div><div class="cbadge"><i class="ti ti-clock" aria-hidden="true"></i>30 seg por lado</div></div>
+        </div>
+        <div class="cbodywrap"><p class="cdesc">Sentado en el suelo, ambas rodillas a 90°. Inclínate hacia la pierna delantera manteniendo la espalda recta. Abre la cadera antes del split squat y el RDL unilateral.</p></div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrows-up-down" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">C4</div><div class="cname">Rotaciones torácicas en cuadrupedia</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>8 rep por lado</div></div>
+        </div>
+        <div class="cbodywrap"><p class="cdesc">En cuadrupedia, mano detrás de la cabeza. Rota el codo hacia el suelo y luego hacia el techo. Moviliza la columna torácica — clave para el remo unilateral y el press.</p></div>
+      </div>
+    </div>
+
+    <div class="section-label">Bloque principal · 38–42 min</div>
+    <div class="cards">
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-barbell" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">01</div><div class="cname">Bulgarian split squat</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 8 por pierna</div></div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row"><span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Mancuernas</span><span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>90 seg</span><span class="etag"><i class="ti ti-map-pin" aria-hidden="true"></i>Banco + rack de mancuernas</span></div>
+          <p class="cdesc">Pie trasero en el banco (empeine hacia abajo). Pie delantero suficientemente adelante para que la rodilla no sobrepase el pie al bajar. Baja controlado, rodilla trasera hacia el suelo.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Empieza con peso corporal las primeras 2 reps para verificar el balance antes de tomar las mancuernas.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrow-down" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">02</div><div class="cname">RDL unilateral con mancuerna</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 8 por pierna</div></div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row"><span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Mancuerna</span><span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>75 seg</span></div>
+          <p class="cdesc">De pie sobre una pierna, mancuerna en la mano opuesta. Bisagra de cadera mientras la pierna libre va hacia atrás formando una T. Espalda plana. Trabaja el balance y la cadena posterior unilateral.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Usa 60–70% del peso que usabas en el RDL bilateral. Si el equilibrio es difícil, toca el suelo con la punta del pie libre.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrow-back-up" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">03</div><div class="cname">Remo unilateral con mancuerna</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 10 por lado</div></div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row"><span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Mancuerna + banco</span><span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>60 seg</span></div>
+          <p class="cdesc">Rodilla y mano del mismo lado en el banco. Espalda paralela al suelo. Jala la mancuerna hacia la cadera (no hacia el hombro), codo pegado al torso. No rotes el torso — el core lo impide.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Piensa en "meter el codo al bolsillo" para activar el dorsal y no el bíceps.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrow-bar-to-down" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">04</div><div class="cname">Jalón al pecho (lat pulldown)</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>4 × 12</div></div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row"><span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Polea alta + barra ancha</span><span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>75 seg</span></div>
+          <p class="cdesc">Se mantiene del Mes 2 como trabajo bilateral de dorsal. Agrega peso si en el mes anterior las últimas reps no eran un reto.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrows-horizontal" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">05</div><div class="cname">Face pull en polea</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 15</div></div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row"><span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Polea alta + cuerda</span><span class="etag rest-tag"><i class="ti ti-clock" aria-hidden="true"></i>45 seg</span><span class="etag"><i class="ti ti-map-pin" aria-hidden="true"></i>Cable machine</span></div>
+          <p class="cdesc">Polea a la altura de la cara. Jala la cuerda hacia la cara separando las manos al final ("rompiendo" la cuerda). Codos altos. Trabaja el deltoides posterior y los rotadores externos — protege el hombro en posturas de yoga con carga.</p>
+          <div class="cwarn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Carga ligera siempre. Es prevención, no fuerza primaria.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Core + cierre · 8–10 min</div>
+    <div class="cards">
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrows-diagonal-2" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">06</div><div class="cname">Dead bug con peso</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 8 por lado · 45 seg</div></div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row"><span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Mancuerna 2–4 kg</span></div>
+          <p class="cdesc">Mismo patrón del Mes 2 pero con una mancuerna ligera en la mano que sube. La carga pequeña aumenta el desafío de estabilización sin comprometer la técnica.</p>
+          <div class="cwarn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Si la lumbar se despega del suelo con el peso, elimina la mancuerna. Técnica limpia primero.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctop">
+          <div class="ico"><i class="ti ti-arrows-left-right" aria-hidden="true"></i></div>
+          <div class="chead"><div class="cnum">07</div><div class="cname">Pallof press en polea</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>3 × 10 por lado · 45 seg</div></div>
+        </div>
+        <div class="cbodywrap">
+          <div class="equip-row"><span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>Polea lateral + maneral</span><span class="etag"><i class="ti ti-map-pin" aria-hidden="true"></i>Cable machine lateral</span></div>
+          <p class="cdesc">De pie lateral a la polea, maneral con ambas manos al pecho. Extiende los brazos al frente y regresa. La polea jala hacia un lado — tu core resiste la rotación. Anti-rotación, igual que muchas posturas de yoga de pie.</p>
+          <div class="ctip"><i class="ti ti-bulb" aria-hidden="true"></i><span>Carga ligera. La dificultad aumenta con la distancia a la polea, no necesariamente con el peso.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function showM(idx,btn){
+  ['m0','m1','m2'].forEach(function(id,i){
+    document.getElementById(id).style.display=i===idx?'block':'none';
+  });
+  document.querySelectorAll('.tab').forEach(function(t,i){
+    t.classList.toggle('on',i===idx);
+  });
+}
+function toggleDark(){
+  var r=document.getElementById('root');
+  var ic=document.getElementById('tog-icon');
+  r.classList.toggle('dark');
+  ic.className=r.classList.contains('dark')?'ti ti-moon':'ti ti-sun';
+}
+</script>
