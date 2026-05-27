@@ -1,0 +1,184 @@
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html{background:#F8F7F4;}
+html.dark{background:#0E0E0D;}
+body{font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.5;background:inherit;color:#1A1A18;-webkit-text-size-adjust:100%;}
+html.dark body{color:#F0EEE8;}
+.wrap{padding:24px 18px 48px;max-width:480px;margin:0 auto;}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+.pre{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;color:#A8A8A4;text-transform:uppercase;margin-bottom:3px;}
+html.dark .pre{color:#555552;}
+.htitle{font-size:22px;font-weight:500;}
+.tog{width:56px;height:32px;border-radius:16px;background:#E8E6E0;border:.5px solid rgba(0,0,0,.09);cursor:pointer;position:relative;display:flex;align-items:center;flex-shrink:0;transition:background .2s;}
+html.dark .tog{background:#1D9E75;border-color:#1D9E75;}
+.knob{position:absolute;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;border:.5px solid rgba(0,0,0,.09);display:flex;align-items:center;justify-content:center;transition:transform .2s;}
+html.dark .knob{transform:translateX(24px);background:#0E0E0D;}
+.knob i{font-size:14px;color:#BA7517;}
+html.dark .knob i{color:#9FE1CB;}
+.meta{display:flex;gap:7px;margin-bottom:22px;flex-wrap:wrap;}
+.chip{display:flex;align-items:center;gap:6px;background:#E8E6E0;border-radius:20px;padding:7px 13px;font-size:13px;color:#4A4A46;font-family:'DM Mono',monospace;}
+html.dark .chip{background:#282826;color:#A8A8A4;}
+.chip i{font-size:15px;color:#1D9E75;}
+.tabs{display:flex;gap:7px;margin-bottom:22px;}
+.tab{flex:1;padding:11px 4px;font-size:13px;font-family:'DM Mono',monospace;border:.5px solid rgba(0,0,0,.09);border-radius:12px;background:#fff;color:#5A5A56;cursor:pointer;text-align:center;font-weight:500;transition:all .15s;}
+html.dark .tab{background:#1A1A18;border-color:rgba(255,255,255,.09);color:#8A8A84;}
+.tab.on{background:#E1F5EE;color:#0F6E56;border-color:#1D9E75;}
+html.dark .tab.on{background:#04342C;color:#9FE1CB;border-color:#1D9E75;}
+.slabel{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;color:#A8A8A4;text-transform:uppercase;margin-bottom:12px;padding-left:2px;}
+html.dark .slabel{color:#555552;}
+.pcard{background:#EEECEA;border-radius:16px;padding:15px 16px;margin-bottom:20px;border:.5px solid rgba(0,0,0,.09);}
+html.dark .pcard{background:#222220;border-color:rgba(255,255,255,.09);}
+.ptitle{font-size:15px;font-weight:500;margin-bottom:5px;}
+.pdesc{font-size:13px;color:#5A5A56;line-height:1.6;}
+html.dark .pdesc{color:#8A8A84;}
+.cards{display:flex;flex-direction:column;gap:12px;margin-bottom:24px;}
+.card{background:#fff;border:.5px solid rgba(0,0,0,.09);border-radius:18px;overflow:hidden;}
+html.dark .card{background:#1A1A18;border-color:rgba(255,255,255,.09);}
+.ctop{display:flex;align-items:flex-start;gap:13px;padding:15px 15px 0;}
+.ico{width:46px;height:46px;border-radius:13px;background:#E1F5EE;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+html.dark .ico{background:#04342C;}
+.ico i{font-size:22px;color:#1D9E75;}
+.cnum{font-family:'DM Mono',monospace;font-size:11px;color:#A8A8A4;letter-spacing:.1em;margin-bottom:3px;}
+html.dark .cnum{color:#555552;}
+.cname{font-size:15px;font-weight:500;line-height:1.3;}
+.cbadge{display:inline-flex;align-items:center;gap:5px;background:#E1F5EE;border-radius:20px;padding:4px 11px;font-size:12px;font-family:'DM Mono',monospace;color:#0F6E56;margin-top:6px;}
+html.dark .cbadge{background:#04342C;color:#9FE1CB;}
+.cbody{padding:12px 15px 15px;}
+.cdesc{font-size:14px;color:#5A5A56;line-height:1.65;margin-bottom:10px;}
+html.dark .cdesc{color:#8A8A84;}
+.tip{display:flex;align-items:flex-start;gap:8px;background:#E8E6E0;border-radius:12px;padding:10px 12px;margin-bottom:8px;}
+html.dark .tip{background:#282826;}
+.tip i{font-size:15px;color:#A8A8A4;flex-shrink:0;margin-top:1px;}
+.tip span{font-size:13px;color:#5A5A56;line-height:1.55;}
+html.dark .tip span{color:#8A8A84;}
+.warn{display:flex;align-items:flex-start;gap:8px;background:#FAEEDA;border-radius:12px;padding:10px 12px;}
+html.dark .warn{background:#2A1800;}
+.warn i{font-size:15px;color:#7A4A08;flex-shrink:0;margin-top:1px;}
+html.dark .warn i{color:#FAC775;}
+.warn span{font-size:13px;color:#7A4A08;line-height:1.55;}
+html.dark .warn span{color:#FAC775;}
+.etags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;}
+.etag{display:flex;align-items:center;gap:5px;font-size:12px;background:#E8E6E0;color:#4A4A46;border-radius:20px;padding:5px 11px;}
+html.dark .etag{background:#282826;color:#A8A8A4;}
+.etag i{font-size:13px;}
+</style>
+<div class="wrap">
+<h2 class="sr-only">Rutina SmartFit full body 3 meses</h2>
+<div class="topbar">
+  <div><div class="pre">SmartFit · Full body</div><div class="htitle">Rutina semanal</div></div>
+  <div class="tog" onclick="toggleDark()" role="switch" aria-label="Modo oscuro"><div class="knob"><i class="ti ti-sun" id="ticon"></i></div></div>
+</div>
+<div class="meta">
+  <div class="chip"><i class="ti ti-clock"></i>55 min</div>
+  <div class="chip"><i class="ti ti-calendar-week"></i>1×/semana</div>
+  <div class="chip"><i class="ti ti-yoga"></i>yoga</div>
+</div>
+<div class="tabs">
+  <button class="tab on" onclick="showM(0,this)">Mes 1</button>
+  <button class="tab" onclick="showM(1,this)">Mes 2</button>
+  <button class="tab" onclick="showM(2,this)">Mes 3</button>
+</div>
+<div id="m0"></div>
+<div id="m1" style="display:none"></div>
+<div id="m2" style="display:none"></div>
+</div>
+<script>
+var data=[
+  {
+    phase:"Base y reaprendizaje motor — semanas 1–4",
+    pdesc:"Cargas ligeras-moderadas. El foco es restablecer patrones de movimiento. Prioriza técnica sobre peso.",
+    warm:[
+      {n:"C1",name:"Caminata activa en cinta",badge:"2 min · 6–7 km/h",icon:"ti-run",desc:"Eleva la frecuencia cardíaca progresivamente. Postura erguida, brazos en movimiento. No uses las barras laterales.",tip:"Incrementa la velocidad gradualmente."},
+      {n:"C2",name:"Cat-cow",badge:"10 rep",icon:"ti-arrows-up-down",desc:"En cuadrupedia. Alterna arquear la espalda (cow) y redondearla (cat). Moviliza toda la columna.",tip:"Inhala en cow, exhala en cat. Lento y sincronizado."},
+      {n:"C3",name:"Hip circles",badge:"8 rep por lado",icon:"ti-rotate-clockwise",desc:"De pie, manos en cadera. Círculos amplios con la pelvis. Lubrica la cadera y activa rotadores.",tip:"Rodillas ligeramente dobladas para mayor rango."},
+      {n:"C4",name:"Arm swings + rotación hombros",badge:"10 rep",icon:"ti-wind",desc:"Brazos extendidos, oscila cruzándolos al frente y abriéndolos atrás. Luego rota hombros 5 veces hacia adelante y 5 atrás.",tip:"Movimiento libre, no forzado. Relaja los trapecios."},
+      {n:"C5",name:"Bodyweight squat lento",badge:"10 rep · 3 seg abajo",icon:"ti-angle-down",desc:"Sin peso. Baja 3 seg, pausa 1 seg, sube 2 seg. Activa el patrón motor y calienta rodillas y tobillos.",tip:"Si los talones se levantan, abre más las puntas."}
+    ],
+    main:[
+      {n:"01",name:"Goblet squat",badge:"3 × 12",icon:"ti-barbell",tags:["Mancuerna","60–75 seg","Rack mancuernas"],desc:"Sostén la mancuerna vertical al pecho. Pies a ancho de hombros, puntas abiertas. Baja controlado con el pecho erguido.",warn:"Si las rodillas colapsan hacia adentro, reduce el peso. Molestia lumbar: revisa que no cargues el peso hacia adelante."},
+      {n:"02",name:"Romanian deadlift (RDL)",badge:"3 × 10",icon:"ti-arrow-down",tags:["Mancuernas","75–90 seg","Área peso libre"],desc:"Bisagra de cadera — no es sentadilla. Empuja caderas atrás, espalda plana. Baja hasta sentir tensión en isquios. Regresa apretando glúteos.",warn:"Sensible para ciática. Si sientes hormigueo en la pierna, reduce el rango o el peso."},
+      {n:"03",name:"Chest press en máquina",badge:"3 × 12",icon:"ti-armchair",tags:["Máquina de pecho","60 seg","Technogym / Life Fitness"],desc:"Asiento ajustado: manijas al nivel del pecho medio. Espalda y cabeza al respaldo. Empuja sin bloquear los codos.",tip:"No arquees la espalda baja. Pies firmes en el suelo."},
+      {n:"04",name:"Remo en máquina (seated row)",badge:"3 × 12",icon:"ti-arrow-back-up",tags:["Máquina de remo","60 seg","Seated row cable"],desc:"Pecho contra el apoyo, agarre neutral. Jala hacia el ombligo apretando omóplatos. El movimiento empieza en la espalda, termina en brazos.",warn:"Si te inclinas atrás en cada rep, la carga es excesiva."},
+      {n:"05",name:"Press de hombro mancuernas",badge:"3 × 10",icon:"ti-arrow-up",tags:["Mancuernas","60 seg","Banco ajustable 90°"],desc:"Banco a 90°, mancuernas a la altura de las orejas, codos a 90°. Presiona hacia arriba sin bloquear. El core evita que la lumbar se arquee.",tip:"No uses cargas que te obliguen a hundir la cabeza para completar la rep."}
+    ],
+    core:[
+      {n:"06",name:"Plancha frontal",badge:"3 × 30 seg · 45 seg desc.",icon:"ti-minus",desc:"Codos bajo los hombros, cuerpo en línea recta. Activa el abdomen. No dejes caer ni eleves la cadera. Respira normalmente.",tip:"Si sientes tensión lumbar, reduce a 20 seg."},
+      {n:"07",name:"Bird-dog",badge:"3 × 8 por lado · 45 seg",icon:"ti-arrows-diagonal-2",desc:"Cuadrupedia, espalda neutral. Extiende brazo derecho y pierna izquierda simultáneamente. Mantén 2 seg. Anti-rotación — el core trabaja manteniéndote estable.",tip:"Muy seguro para ciática. Si hay molestia, reduce el rango de la pierna."}
+    ]
+  },
+  {
+    phase:"Carga progresiva — semanas 5–8",
+    pdesc:"Se introduce barra en el RDL, chest press pasa a mancuernas en banco, y se agrega hip thrust. Series suben a 4 en ejercicios base.",
+    warm:[
+      {n:"C1",name:"Trote suave en cinta",badge:"3 min",icon:"ti-run",desc:"2 min caminata 6 km/h + 1 min trote 8–9 km/h. Mayor activación cardiovascular que el Mes 1."},
+      {n:"C2",name:"World's greatest stretch",badge:"5 rep por lado",icon:"ti-arrows-maximize",desc:"Estocada adelante, mano del mismo lado en el suelo, rota el torso llevando el otro brazo al techo. Moviliza cadera, columna torácica y hombros.",tip:"Lento y controlado — no es un estiramiento rápido."},
+      {n:"C3",name:"Glute bridge con pausa",badge:"10 rep · pausa 2 seg",icon:"ti-yoga",desc:"Boca arriba, rodillas dobladas. Eleva caderas apretando glúteos, mantén 2 seg, baja. Activa glúteos antes del hip thrust y el RDL con barra."},
+      {n:"C4",name:"Band pull-apart",badge:"12 rep",icon:"ti-wind",desc:"Banda elástica al pecho, estira separando los brazos lateralmente. Activa deltoides posterior y romboides. Sin banda: usa rotaciones en polea baja."}
+    ],
+    main:[
+      {n:"01",name:"Goblet squat",badge:"4 × 12",icon:"ti-barbell",tags:["Mancuerna +2–4 kg","75 seg"],desc:"Mismo patrón del Mes 1. Sube el peso 2–4 kg respecto a lo que usabas.",warn:"La ciática puede reaccionar a cargas más altas. Si aparece hormigueo, baja el peso."},
+      {n:"02",name:"RDL con barra",badge:"4 × 10",icon:"ti-arrow-down",tags:["Barra olímpica + discos","90 seg","Plataforma / rack"],desc:"Misma mecánica de bisagra. La barra permanece pegada al cuerpo rozando los muslos al bajar. Agarre prono, más ancho que cadera.",warn:"Empieza con barra vacía (20 kg) para verificar el patrón antes de agregar discos."},
+      {n:"03",name:"Chest press mancuernas en banco",badge:"4 × 12",icon:"ti-armchair",tags:["Mancuernas + banco plano","75 seg"],desc:"Banco plano, codos a 45–75° del torso. Más estabilización que la máquina — recluta más musculatura de soporte.",tip:"Para subir al banco: siéntate al borde y usa el impulso de rodillas al recostarte."},
+      {n:"04",name:"Jalón al pecho (lat pulldown)",badge:"4 × 12",icon:"ti-arrow-bar-to-down",tags:["Polea alta + barra ancha","75 seg","Lat pulldown"],desc:"Agarre ancho, palmas hacia afuera. Inclínate 15° atrás. Jala hacia el pecho superior, codos hacia el piso. Nunca jalón detrás del cuello.",warn:"No uses impulso del torso. Espalda casi estática en cada rep."},
+      {n:"05",name:"Hip thrust con barra",badge:"3 × 12",icon:"ti-arrow-up",tags:["Barra + almohadilla + banco","75 seg"],desc:"Escápula en el borde del banco, barra sobre cadera con almohadilla. Empuja caderas al techo contrayendo glúteos. Baja controlado.",tip:"Sin carga axial en columna — seguro para ciática. Si trabajan más los isquios, acerca los pies."}
+    ],
+    core:[
+      {n:"06",name:"Dead bug",badge:"3 × 6 por lado · 45 seg",icon:"ti-arrows-diagonal-2",desc:"Boca arriba, brazos al techo, rodillas a 90°. Baja brazo derecho y pierna izquierda sin despegar la lumbar del suelo. Exhala durante el descenso.",tip:"Si la lumbar se despega del suelo, reduce el rango de movimiento."}
+    ]
+  },
+  {
+    phase:"Estabilidad unilateral — semanas 9–12",
+    pdesc:"Ejercicios unilaterales que demandan más estabilización del core. Conexión directa con el yoga de equilibrio. El face pull protege el hombro.",
+    warm:[
+      {n:"C1",name:"Trote suave en cinta",badge:"3 min",icon:"ti-run",desc:"3 min de trote continuo a ritmo cómodo."},
+      {n:"C2",name:"Dead bug lento (activación)",badge:"6 rep por lado",icon:"ti-minus",desc:"Sin peso, énfasis en activar el core profundo antes del trabajo unilateral pesado."},
+      {n:"C3",name:"Hip 90/90 stretch",badge:"30 seg por lado",icon:"ti-rotate-clockwise",desc:"Sentado en el suelo, rodillas a 90°. Inclínate hacia la pierna delantera con espalda recta. Abre la cadera antes del split squat y el RDL unilateral."},
+      {n:"C4",name:"Rotaciones torácicas en cuadrupedia",badge:"8 rep por lado",icon:"ti-arrows-up-down",desc:"En cuadrupedia, mano detrás de la cabeza. Rota el codo hacia el suelo y luego hacia el techo. Moviliza la columna torácica."}
+    ],
+    main:[
+      {n:"01",name:"Bulgarian split squat",badge:"3 × 8 por pierna",icon:"ti-barbell",tags:["Mancuernas","90 seg","Banco + rack"],desc:"Pie trasero en el banco (empeine hacia abajo). Pie delantero suficientemente adelante para que la rodilla no sobrepase el pie al bajar.",tip:"Empieza con peso corporal las primeras 2 reps para verificar el balance."},
+      {n:"02",name:"RDL unilateral con mancuerna",badge:"3 × 8 por pierna",icon:"ti-arrow-down",tags:["Mancuerna","75 seg"],desc:"De pie sobre una pierna, mancuerna en la mano opuesta. Bisagra de cadera mientras la pierna libre va hacia atrás formando una T.",tip:"Usa 60–70% del peso del RDL bilateral. Si el equilibrio falla, toca el suelo con la punta del pie."},
+      {n:"03",name:"Remo unilateral con mancuerna",badge:"3 × 10 por lado",icon:"ti-arrow-back-up",tags:["Mancuerna + banco","60 seg"],desc:"Rodilla y mano del mismo lado en el banco. Espalda paralela al suelo. Jala hacia la cadera, codo pegado al torso. No rotes el torso.",tip:"Piensa en 'meter el codo al bolsillo' para activar el dorsal, no el bíceps."},
+      {n:"04",name:"Jalón al pecho (lat pulldown)",badge:"4 × 12",icon:"ti-arrow-bar-to-down",tags:["Polea alta + barra ancha","75 seg"],desc:"Se mantiene del Mes 2. Agrega peso si las últimas reps del mes anterior no eran un reto."},
+      {n:"05",name:"Face pull en polea",badge:"3 × 15",icon:"ti-arrows-horizontal",tags:["Polea alta + cuerda","45 seg","Cable machine"],desc:"Polea a la altura de la cara. Jala la cuerda hacia la cara separando las manos al final. Codos altos. Protege el hombro en posturas de yoga con carga.",warn:"Carga ligera siempre. Es prevención, no fuerza primaria."}
+    ],
+    core:[
+      {n:"06",name:"Dead bug con peso",badge:"3 × 8 por lado · 45 seg",icon:"ti-arrows-diagonal-2",tags:["Mancuerna 2–4 kg"],desc:"Mismo patrón del Mes 2 con una mancuerna ligera en la mano que sube. La carga pequeña aumenta el desafío de estabilización.",warn:"Si la lumbar se despega del suelo, elimina la mancuerna. Técnica limpia primero."},
+      {n:"07",name:"Pallof press en polea",badge:"3 × 10 por lado · 45 seg",icon:"ti-arrows-left-right",tags:["Polea lateral + maneral","Cable machine lateral"],desc:"De pie lateral a la polea, maneral con ambas manos al pecho. Extiende los brazos al frente y regresa. La polea jala hacia un lado — el core resiste la rotación.",tip:"La dificultad aumenta con la distancia a la polea, no con el peso."}
+    ]
+  }
+];
+
+function card(ex){
+  var tags='';
+  if(ex.tags&&ex.tags.length){tags='<div class="etags">'+ex.tags.map(function(t){return'<span class="etag"><i class="ti ti-tool" aria-hidden="true"></i>'+t+'</span>';}).join('')+'</div>';}
+  var tip=ex.tip?'<div class="tip"><i class="ti ti-bulb" aria-hidden="true"></i><span>'+ex.tip+'</span></div>':'';
+  var warn=ex.warn?'<div class="warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>'+ex.warn+'</span></div>':'';
+  return'<div class="card"><div class="ctop"><div class="ico"><i class="ti '+ex.icon+'" aria-hidden="true"></i></div><div style="flex:1;min-width:0;padding-bottom:2px"><div class="cnum">'+ex.n+'</div><div class="cname">'+ex.name+'</div><div class="cbadge"><i class="ti ti-repeat" aria-hidden="true"></i>'+ex.badge+'</div></div></div><div class="cbody">'+tags+'<p class="cdesc">'+ex.desc+'</p>'+tip+warn+'</div></div>';
+}
+
+function renderMonth(idx){
+  var d=data[idx];
+  var html='<div class="pcard"><div class="ptitle">'+d.phase+'</div><div class="pdesc">'+d.pdesc+'</div></div>';
+  html+='<div class="slabel">Calentamiento · 8 min</div><div class="cards">'+d.warm.map(card).join('')+'</div>';
+  html+='<div class="slabel">Bloque principal</div><div class="cards">'+d.main.map(card).join('')+'</div>';
+  html+='<div class="slabel">Core + cierre</div><div class="cards">'+d.core.map(card).join('')+'</div>';
+  document.getElementById('m'+idx).innerHTML=html;
+}
+
+function showM(idx,btn){
+  [0,1,2].forEach(function(i){document.getElementById('m'+i).style.display=i===idx?'block':'none';});
+  document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('on',i===idx);});
+}
+
+function toggleDark(){
+  var isDark=document.documentElement.classList.toggle('dark');
+  document.getElementById('ticon').className=isDark?'ti ti-moon':'ti ti-sun';
+}
+
+renderMonth(0);renderMonth(1);renderMonth(2);
+document.getElementById('m1').style.display='none';
+document.getElementById('m2').style.display='none';
+</script>
